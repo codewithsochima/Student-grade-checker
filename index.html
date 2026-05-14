@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Grade Traker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+
+    <header>
+      <div class="header-inner">
+        <div class="logo-mark">ALT</div>
+        <div>
+          <h1>Student Grade Tracker</h1>
+          <p class="tagline">Track. Analyse. Elevate</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card form-card">
+        <h2 class="section-title">Add Student</h2>
+        <div class="form-row">
+          <div class="input-group">
+            <label for="studentName">Student Name</label>
+            <input
+              type="text"
+              id="studentName"
+              placeholder="e.g. Obi Uchendu"
+            />
+          </div>
+          <div class="input-group">
+            <label for="studentGrade">Grade (0 - 100)</label>
+            <input
+              type="number"
+              id="studentGrade"
+              placeholder="e.g. 87"
+              min="0"
+              max="100"
+            />
+          </div>
+          <button id="addBtn" onclick="addStudent()">
+            <span class="btn-icon">+</span> Add Student
+          </button>
+        </div>
+        <p id="errorMsg" class="error-msg" aria-live="polite"></p>
+      </section>
+
+      <section class="card avg-card">
+        <div class="avg-left">
+          <p class="avg-label">Class Average</p>
+          <p class="avg-value" id="avgDisplay">-</p>
+        </div>
+        <div class="avg-right">
+          <p class="avg-label">Total Average</p>
+          <p class="avg-value" id="countDisplay">0</p>
+        </div>
+        <div class="avg-bar-wrap">
+          <div class="avg-bar" id="avgBar"></div>
+        </div>
+      </section>
+
+      <section class="card table-card">
+        <h2 class="section-title">Student List</h2>
+        <div class="table-wrap">
+          <table id="studentTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Grade</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentBody">
+              <tr id="emptyRow">
+                <td colspan="5" class="empty-state">
+                  No student yet. Add one above!
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  
+    <script src="script.js"></script>
+  </body>
+</html>
